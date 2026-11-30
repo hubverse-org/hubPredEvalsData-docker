@@ -1,4 +1,24 @@
-# hubPredEvalsData-docker (development version)
+# hubPredEvalsData-docker 1.4.0
+
+## Dependencies
+
+Refreshed `renv.lock` to pull the latest releases of the hubverse packages the
+image wraps, hubPredEvalsData 1.3.0 -> 1.4.0, hubEvals 0.5.0 -> 0.6.0,
+hubUtils 1.2.1 -> 1.3.0 and hubData 2.2.2 -> 2.2.3, together with the other
+CRAN dependencies as of the 2026-11-29 CRAN snapshot.
+
+The user-visible changes these bring to the generated dashboard data:
+
+* Evaluation data generation is faster and uses less memory. Each forecast is
+  now scored once per target, rather than again for every evaluation set and
+  disaggregation it falls in. Scores are unchanged up to floating point
+  rounding (hubverse-org/hubPredEvalsData#80, hubverse-org/hubPredEvalsData#83).
+* `scores.csv` row order and values are now the same on every run
+  (hubverse-org/hubPredEvalsData#83).
+* Hubs where a task ID is used only by a later model task of a round now
+  read that task ID's column from model output. Previously only the task IDs
+  of the first model task of each round were included
+  (hubverse-org/hubUtils#315, hubverse-org/hubData#157).
 
 # hubPredEvalsData-docker 1.3.0
 
